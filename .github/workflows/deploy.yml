@@ -37,22 +37,6 @@ jobs:
       - name: Build site
         run: npm run build
 
-      # The Pages site has to exist before it can be deployed to. If the owner
-      # has not switched the publishing source to "GitHub Actions" yet, try to
-      # do it here with the run's own token; if that is not permitted the step
-      # is skipped and the deployment below reports what is still missing.
-      - name: Enable GitHub Pages (best effort)
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set +e
-          out=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow 2>&1)
-          rc=$?
-          detail=$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-300)
-          echo "::notice title=enable-pages rc=$rc::$detail"
-          exit $rc
-
       - name: Configure Pages
         uses: actions/configure-pages@v6
 
